@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FlowAI - AI-Powered Productivity & Automation</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Geist', system-ui, -apple-system, sans-serif;
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Gradient backgrounds */
+        .bg-gradient-primary {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+        }
+
+        .bg-gradient-secondary {
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.5) 0%, rgba(15, 23, 42, 0.8) 100%);
+        }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .glass-hover {
+            transition: all 0.3s ease;
+        }
+
+        .glass-hover:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-4px);
+        }
+
+        /* Gradient text */
+        .gradient-text {
+            background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Button animations */
+        .btn-primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.3);
+        }
+
+        /* Feature cards animation */
+        .feature-card {
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+        }
+
+        /* Fade in animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+
+        /* Staggered animation */
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+        .stagger-5 { animation-delay: 0.5s; }
+        .stagger-6 { animation-delay: 0.6s; }
+
+        /* Pricing card highlight */
+        .pricing-highlight {
+            border: 2px solid #3b82f6;
+            transform: scale(1.05);
+        }
+
+        /* Smooth transitions */
+        .transition-smooth {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Icon animation */
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        /* Modal animations */
+        @keyframes slideDown {
+            from {
+                transform: translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeInBackground {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .modal-overlay {
+            animation: fadeInBackground 0.3s ease-out;
+        }
+
+        .modal-content {
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .form-input {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(59, 130, 246, 0.5);
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.2);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Glow effect */
+        .glow {
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.2);
+        }
+
+        /* Testimonial slider */
+        .testimonial-container {
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            scroll-snap-type: x mandatory;
+        }
+
+        .testimonial-item {
+            flex: 0 0 100%;
+            scroll-snap-align: start;
+        }
+
+        @media (min-width: 768px) {
+            .testimonial-item {
+                flex: 0 0 calc(50% - 12px);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .testimonial-item {
+                flex: 0 0 calc(33.333% - 12px);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-primary text-white">
+    <!-- Navigation -->
+    <nav class="fixed w-full top-0 z-50 glass transition-smooth">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 bg-gradient-to-br from-blue-400 to-purple-500 rounded-lg flex items-center justify-center">
+                        <span class="font-bold text-white">F</span>
+                    </div>
+                    <span class="text-xl font-bold">FlowAI</span>
+                </div>
+                <div class="hidden md:flex gap-8">
+                    <a href="#features" class="hover:text-blue-400 transition-smooth">Features</a>
+                    <a href="#pricing" class="hover:text-blue-400 transition-smooth">Pricing</a>
+                    <a href="#testimonials" class="hover:text-blue-400 transition-smooth">Testimonials</a>
+                    <a href="#faq" class="hover:text-blue-400 transition-smooth">FAQ</a>
+                </div>
+                <button class="btn-primary px-6 py-2 rounded-lg font-semibold text-white" onclick="openLoginModal()">Sign In</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-12 items-center">
+                <div class="animate-fade-in-up stagger-1">
+                    <h1 class="text-5xl sm:text-6xl lg:text-7xl font-bold leading-tight mb-6">
+                        <span class="gradient-text">Work Smarter</span>, Not Harder
+                    </h1>
+                    <p class="text-xl text-slate-300 mb-8 leading-relaxed">
+                        FlowAI combines AI-powered task management, intelligent automation, and seamless workflow orchestration to boost your productivity by up to 10x.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="btn-primary px-8 py-4 rounded-lg font-semibold text-white flex items-center justify-center gap-2 hover:shadow-xl" onclick="openSignupModal()">
+                            <span>Start Free Trial</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                        </button>
+                        <button class="px-8 py-4 rounded-lg font-semibold border-2 border-slate-500 hover:border-blue-400 hover:text-blue-400 transition-smooth" onclick="openDemoModal()">
+                            Watch Demo
+                        </button>
+                    </div>
+                    <p class="text-slate-400 mt-6">✓ Free for 14 days • No credit card required</p>
+                </div>
+
+                <div class="animate-fade-in-up stagger-2 hidden lg:block">
+                    <div class="glass rounded-2xl p-8 glow">
+                        <div class="bg-gradient-to-br from-blue-500 to-purple-600 rounded-lg h-96 flex items-center justify-center">
+                            <div class="text-center">
+                                <svg class="w-20 h-20 mx-auto mb-4 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                                </svg>
+                                <p class="text-lg font-semibold opacity-75">Dashboard Preview</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating shapes background -->
+        <div class="absolute top-20 -right-40 w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-float"></div>
+        <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-float" style="animation-delay: 2s;"></div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 px-4 sm:px-6 lg:px-8 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 animate-fade-in-up">
+                <h2 class="text-4xl sm:text-5xl font-bold mb-4">Powerful Features</h2>
+                <p class="text-xl text-slate-300">Everything you need to boost productivity and streamline workflows</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="feature-card glass rounded-2xl p-8 animate-fade-in-up stagger-1 glass-hover">
+                    <div class="w-14 h-14 bg-gradient-to-br from-blue-400 to-blue-600 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">AI Task Management</h3>
+                    <p class="text-slate-300">Intelligent task prioritization and smart scheduling that learns your workflow patterns and adapts automatically.</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="feature-card glass rounded-2xl p-8 animate-fade-in-up stagger-2 glass-hover">
+                    <div class="w-14 h-14 bg-gradient-to-br from-purple-400 to-purple-600 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Workflow Automation</h3>
+                    <p class="text-slate-300">Create powerful automations without coding. Connect apps, automate repetitive tasks, and save hours every week.</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="feature-card glass rounded-2xl p-8 animate-fade-in-up stagger-3 glass-hover">
+                    <div class="w-14 h-14 bg-gradient-to-br from-pink-400 to-pink-600 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Smart Analytics</h3>
+                    <p class="text-slate-300">Real-time insights into productivity metrics, time tracking, and performance analytics with AI-powered recommendations.</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="feature-card glass rounded-2xl p-8 animate-fade-in-up stagger-4 glass-hover">
+                    <div class="w-14 h-14 bg-gradient-to-br from-green-400 to-green-600 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-2a6 6 0 0112 0v2z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Team Collaboration</h3>
+                    <p class="text-slate-300">Stay in sync with your team. Real-time updates, comments, mentions, and seamless file sharing integrated.</p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="feature-card glass rounded-2xl p-8 animate-fade-in-up stagger-5 glass-hover">
+                    <div class="w-14 h-14 bg-gradient-to-br from-cyan-400 to-cyan-600 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">AI Insights</h3>
+                    <p class="text-slate-300">Get AI-powered suggestions for task optimization, deadline predictions, and resource allocation recommendations.</p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="feature-card glass rounded-2xl p-8 animate-fade-in-up stagger-6 glass-hover">
+                    <div class="w-14 h-14 bg-gradient-to-br from-orange-400 to-orange-600 rounded-lg flex items-center justify-center mb-6">
+                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">100+ Integrations</h3>
+                    <p class="text-slate-300">Connect with your favorite tools. Slack, Gmail, Calendars, project management tools, and many more.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Preview Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12 animate-fade-in-up">
+                <h2 class="text-4xl sm:text-5xl font-bold mb-4">Sleek & Intuitive Interface</h2>
+                <p class="text-xl text-slate-300">Designed for productivity with a beautiful, modern interface</p>
+            </div>
+
+            <div class="animate-fade-in-up">
+                <div class="glass rounded-2xl overflow-hidden glow border border-slate-700">
+                    <!-- Mock Dashboard Header -->
+                    <div class="glass-hover bg-gradient-secondary p-8">
+                        <div class="flex items-center justify-between mb-8">
+                            <div class="flex gap-4">
+                                <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-purple-500 rounded-lg"></div>
+                                <div>
+                                    <p class="font-semibold">Main Dashboard</p>
+                                    <p class="text-sm text-slate-400">Welcome back, Sarah!</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button class="w-10 h-10 bg-slate-700 rounded-lg hover:bg-slate-600 transition-smooth"></button>
+                                <button class="w-10 h-10 bg-slate-700 rounded-lg hover:bg-slate-600 transition-smooth"></button>
+                            </div>
+                        </div>
+
+                        <!-- Stats Grid -->
+                        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                            <div class="glass rounded-lg p-4">
+                                <p class="text-slate-400 text-sm mb-2">Tasks Today</p>
+                                <p class="text-2xl font-bold">12</p>
+                            </div>
+                            <div class="glass rounded-lg p-4">
+                                <p class="text-slate-400 text-sm mb-2">Completed</p>
+                                <p class="text-2xl font-bold">8</p>
+                            </div>
+                            <div class="glass rounded-lg p-4">
+                                <p class="text-slate-400 text-sm mb-2">In Progress</p>
+                                <p class="text-2xl font-bold">3</p>
+                            </div>
+                            <div class="glass rounded-lg p-4">
+                                <p class="text-slate-400 text-sm mb-2">Productivity</p>
+                                <p class="text-2xl font-bold">92%</p>
+                            </div>
+                        </div>
+
+                        <!-- Tasks List Preview -->
+                        <div>
+                            <p class="text-sm font-semibold text-slate-400 mb-4">YOUR TASKS</p>
+                            <div class="space-y-3">
+                                <div class="glass rounded-lg p-4 flex items-center gap-3">
+                                    <input type="checkbox" checked class="w-5 h-5 rounded">
+                                    <div class="flex-1">
+                                        <p class="font-medium">Design landing page</p>
+                                        <p class="text-xs text-slate-400">Due today</p>
+                                    </div>
+                                    <span class="px-3 py-1 bg-green-500/20 text-green-300 rounded-full text-xs font-semibold">Urgent</span>
+                                </div>
+                                <div class="glass rounded-lg p-4 flex items-center gap-3 opacity-70">
+                                    <input type="checkbox" class="w-5 h-5 rounded">
+                                    <div class="flex-1">
+                                        <p class="font-medium">Review documents</p>
+                                        <p class="text-xs text-slate-400">Due tomorrow</p>
+                                    </div>
+                                    <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-xs font-semibold">High</span>
+                                </div>
+                                <div class="glass rounded-lg p-4 flex items-center gap-3 opacity-50">
+                                    <input type="checkbox" class="w-5 h-5 rounded">
+                                    <div class="flex-1">
+                                        <p class="font-medium">Schedule meeting</p>
+                                        <p class="text-xs text-slate-400">Due in 3 days</p>
+                                    </div>
+                                    <span class="px-3 py-1 bg-slate-500/20 text-slate-300 rounded-full text-xs font-semibold">Normal</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 px-4 sm:px-6 lg:px-8 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 animate-fade-in-up">
+                <h2 class="text-4xl sm:text-5xl font-bold mb-4">Simple, Transparent Pricing</h2>
+                <p class="text-xl text-slate-300">Start free, upgrade when you're ready</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Basic Plan -->
+                <div class="glass rounded-2xl p-8 animate-fade-in-up stagger-1 glass-hover flex flex-col">
+                    <h3 class="text-2xl font-bold mb-2">Basic</h3>
+                    <p class="text-slate-400 mb-6">Perfect for getting started</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold">$29</span>
+                        <span class="text-slate-400">/month</span>
+                    </div>
+                    <button class="w-full px-6 py-3 rounded-lg font-semibold border-2 border-slate-500 hover:border-blue-400 hover:text-blue-400 transition-smooth mb-8" onclick="openSignupModal('Basic')">
+                        Get Started
+                    </button>
+                    <ul class="space-y-4 flex-1">
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path>
+                            </svg>
+                            <span>Up to 5 projects</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path>
+                            </svg>
+                            <span>Basic automation</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path>
+                            </svg>
+                            <span>Email support</span>
+                        </li>
+                        <li class="flex items-center gap-3 opacity-50">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                            </svg>
+                            <span>Advanced analytics</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Pro Plan (Highlighted) -->
+                <div class="glass rounded-2xl p-8 animate-fade-in-up stagger-2 glass-hover pricing-highlight flex flex-col relative">
+                    <div class="absolute -top-4 left-8 bg-gradient-to-r from-blue-500 to-purple-500 px-4 py-1 rounded-full text-sm font-bold">
+                        Most Popular
+                    </div>
+                    <h3 class="text-2xl font-bold mb-2">Pro</h3>
+                    <p class="text-slate-400 mb-6">For growing teams</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold">$79</span>
+                        <span class="text-slate-400">/month</span>
+                    </div>
+                    <button class="btn-primary w-full px-6 py-3 rounded-lg font-semibold text-white mb-8 hover:shadow-lg" onclick="openSignupModal('Pro')">
+                        Get Started
+                    </button>
+                    <ul class="space-y-4 flex-1">
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path>
+                            </svg>
+                            <span>Unlimited projects</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path>
+                            </svg>
+                            <span>Advanced automation</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path>
+                            </svg>
+                            <span>Priority support</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path>
+                            </svg>
+                            <span>Advanced analytics</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Enterprise Plan -->
+                <div class="glass rounded-2xl p-8 animate-fade-in-up stagger-3 glass-hover flex flex-col">
+                    <h3 class="text-2xl font-bold mb-2">Enterprise</h3>
+                    <p class="text-slate-400 mb-6">For large organizations</p>
+                    <div class="mb-6">
+                        <span class="text-4xl font-bold">Custom</span>
+                        <p class="text-slate-400 text-sm">Contact us for pricing</p>
+                    </div>
+                    <button class="w-full px-6 py-3 rounded-lg font-semibold border-2 border-slate-500 hover:border-blue-400 hover:text-blue-400 transition-smooth mb-8" onclick="openContactModal()">
+                        Contact Sales
+                    </button>
+                    <ul class="space-y-4 flex-1">
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path>
+                            </svg>
+                            <span>Everything in Pro</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path>
+                            </svg>
+                            <span>Advanced security</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path>
+                            </svg>
+                            <span>Dedicated account manager</span>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"></path>
+                            </svg>
+                            <span>Custom integrations</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 px-4 sm:px-6 lg:px-8 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16 animate-fade-in-up">
+                <h2 class="text-4xl sm:text-5xl font-bold mb-4">Loved by Thousands</h2>
+                <p class="text-xl text-slate-300">See what real users are saying about FlowAI</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="glass rounded-2xl p-8 animate-fade-in-up stagger-1 glass-hover">
+                    <div class="flex gap-1 mb-4">
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                    </div>
+                    <p class="text-slate-300 mb-6 italic">"FlowAI has completely transformed how I manage my tasks. The AI suggestions alone have saved me hours every week."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-pink-400 to-pink-600 rounded-full"></div>
+                        <div>
+                            <p class="font-bold">Sarah Anderson</p>
+                            <p class="text-sm text-slate-400">Product Manager at TechCorp</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="glass rounded-2xl p-8 animate-fade-in-up stagger-2 glass-hover">
+                    <div class="flex gap-1 mb-4">
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                    </div>
+                    <p class="text-slate-300 mb-6 italic">"The automation features are a game-changer for our team. We've cut down on manual work by 70% since switching to FlowAI."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-blue-400 to-blue-600 rounded-full"></div>
+                        <div>
+                            <p class="font-bold">Michael Chen</p>
+                            <p class="text-sm text-slate-400">CEO at StartupHub</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="glass rounded-2xl p-8 animate-fade-in-up stagger-3 glass-hover">
+                    <div class="flex gap-1 mb-4">
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                        <span class="text-yellow-400">★</span>
+                    </div>
+                    <p class="text-slate-300 mb-6 italic">"Best productivity tool I've ever used. The interface is beautiful, and it actually makes me want to organize my tasks."</p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-gradient-to-br from-purple-400 to-purple-600 rounded-full"></div>
+                        <div>
+                            <p class="font-bold">Emma Wilson</p>
+                            <p class="text-sm text-slate-400">Freelance Designer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 px-4 sm:px-6 lg:px-8 relative">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16 animate-fade-in-up">
+                <h2 class="text-4xl sm:text-5xl font-bold mb-4">Frequently Asked Questions</h2>
+                <p class="text-xl text-slate-300">Everything you need to know about FlowAI</p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ 1 -->
+                <div class="glass rounded-2xl overflow-hidden animate-fade-in-up stagger-1">
+                    <button class="faq-toggle w-full px-8 py-6 flex items-center justify-between hover:bg-white/10 transition-smooth" onclick="toggleFAQ(this)">
+                        <span class="text-lg font-bold text-left">How does the free trial work?</span>
+                        <svg class="w-6 h-6 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m7-7H5"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300">
+                        <div class="px-8 pb-6 text-slate-300">
+                            You get 14 days of full access to all Pro features at no cost. No credit card required. After the trial ends, you can choose to upgrade to a paid plan or continue with our free basic plan.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="glass rounded-2xl overflow-hidden animate-fade-in-up stagger-2">
+                    <button class="faq-toggle w-full px-8 py-6 flex items-center justify-between hover:bg-white/10 transition-smooth" onclick="toggleFAQ(this)">
+                        <span class="text-lg font-bold text-left">Can I cancel anytime?</span>
+                        <svg class="w-6 h-6 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m7-7H5"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300">
+                        <div class="px-8 pb-6 text-slate-300">
+                            Absolutely! You can cancel your subscription at any time. There are no long-term contracts or hidden fees. Your access will continue until the end of your billing cycle.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="glass rounded-2xl overflow-hidden animate-fade-in-up stagger-3">
+                    <button class="faq-toggle w-full px-8 py-6 flex items-center justify-between hover:bg-white/10 transition-smooth" onclick="toggleFAQ(this)">
+                        <span class="text-lg font-bold text-left">Is my data secure?</span>
+                        <svg class="w-6 h-6 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m7-7H5"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300">
+                        <div class="px-8 pb-6 text-slate-300">
+                            Yes, we use enterprise-grade encryption (AES-256) for all data at rest and in transit. We're SOC 2 Type II certified and comply with GDPR, HIPAA, and other major regulations.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="glass rounded-2xl overflow-hidden animate-fade-in-up stagger-4">
+                    <button class="faq-toggle w-full px-8 py-6 flex items-center justify-between hover:bg-white/10 transition-smooth" onclick="toggleFAQ(this)">
+                        <span class="text-lg font-bold text-left">What integrations do you support?</span>
+                        <svg class="w-6 h-6 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m7-7H5"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300">
+                        <div class="px-8 pb-6 text-slate-300">
+                            We integrate with 100+ popular tools including Slack, Gmail, Google Calendar, Microsoft Teams, Asana, Monday.com, Jira, Salesforce, and many more. We're constantly adding new integrations.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="glass rounded-2xl overflow-hidden animate-fade-in-up stagger-5">
+                    <button class="faq-toggle w-full px-8 py-6 flex items-center justify-between hover:bg-white/10 transition-smooth" onclick="toggleFAQ(this)">
+                        <span class="text-lg font-bold text-left">Do you offer team discounts?</span>
+                        <svg class="w-6 h-6 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m7-7H5"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300">
+                        <div class="px-8 pb-6 text-slate-300">
+                            Yes! Teams of 5+ users qualify for special pricing. Contact our sales team to learn more about volume discounts and custom enterprise plans tailored to your needs.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 6 -->
+                <div class="glass rounded-2xl overflow-hidden animate-fade-in-up stagger-6">
+                    <button class="faq-toggle w-full px-8 py-6 flex items-center justify-between hover:bg-white/10 transition-smooth" onclick="toggleFAQ(this)">
+                        <span class="text-lg font-bold text-left">What's your support like?</span>
+                        <svg class="w-6 h-6 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m7-7H5"></path>
+                        </svg>
+                    </button>
+                    <div class="faq-content max-h-0 overflow-hidden transition-all duration-300">
+                        <div class="px-8 pb-6 text-slate-300">
+                            We offer email support for free users and priority support for Pro users. Enterprise customers receive 24/7 support with a dedicated account manager and phone support.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div class="max-w-4xl mx-auto">
+            <div class="glass rounded-2xl p-12 text-center glow animate-fade-in-up">
+                <h2 class="text-4xl sm:text-5xl font-bold mb-6">Ready to Transform Your Productivity?</h2>
+                <p class="text-xl text-slate-300 mb-8">Join thousands of teams already using FlowAI to work smarter and achieve more.</p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button class="btn-primary px-8 py-4 rounded-lg font-semibold text-white flex items-center justify-center gap-2 hover:shadow-xl" onclick="openSignupModal()">
+                        <span>Start Your Free Trial</span>
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                        </svg>
+                    </button>
+                    <button class="px-8 py-4 rounded-lg font-semibold border-2 border-slate-500 hover:border-blue-400 hover:text-blue-400 transition-smooth" onclick="openContactModal()">
+                        Schedule Demo
+                    </button>
+                </div>
+                <p class="text-slate-400 mt-6">✓ 14 days free • No credit card required • Cancel anytime</p>
+            </div>
+        </div>
+
+        <!-- Floating shapes -->
+        <div class="absolute top-0 -left-40 w-80 h-80 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-float"></div>
+        <div class="absolute -bottom-40 -right-40 w-80 h-80 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-float" style="animation-delay: 2s;"></div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-700/50 py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-5 gap-8 mb-8">
+                <!-- Brand -->
+                <div>
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="w-8 h-8 bg-gradient-to-br from-blue-400 to-purple-500 rounded-lg flex items-center justify-center">
+                            <span class="font-bold text-white">F</span>
+                        </div>
+                        <span class="text-lg font-bold">FlowAI</span>
+                    </div>
+                    <p class="text-slate-400 text-sm">Streamline your workflow with AI-powered productivity.</p>
+                </div>
+
+                <!-- Product -->
+                <div>
+                    <h4 class="font-bold mb-4">Product</h4>
+        <ul class="space-y-2 text-slate-400 text-sm">
+                        <li><a href="#" class="hover:text-white transition-smooth">Features</a></li>
+                        <li><a href="#" class="hover:text-white transition-smooth">Pricing</a></li>
+                        <li><a href="#" class="hover:text-white transition-smooth">Security</a></li>
+                        <li><a href="#" class="hover:text-white transition-smooth">Roadmap</a></li>
+                    </ul>
+                </div>
+
+                <!-- Company -->
+                <div>
+                    <h4 class="font-bold mb-4">Company</h4>
+                    <ul class="space-y-2 text-slate-400 text-sm">
+                        <li><a href="#" class="hover:text-white transition-smooth">About</a></li>
+                        <li><a href="#" class="hover:text-white transition-smooth">Blog</a></li>
+                        <li><a href="#" class="hover:text-white transition-smooth">Careers</a></li>
+                        <li><a href="#" class="hover:text-white transition-smooth">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Resources -->
+                <div>
+                    <h4 class="font-bold mb-4">Resources</h4>
+                    <ul class="space-y-2 text-slate-400 text-sm">
+                        <li><a href="#" class="hover:text-white transition-smooth">Documentation</a></li>
+                        <li><a href="#" class="hover:text-white transition-smooth">API Reference</a></li>
+                        <li><a href="#" class="hover:text-white transition-smooth">Community</a></li>
+                        <li><a href="#" class="hover:text-white transition-smooth">Support</a></li>
+                    </ul>
+                </div>
+
+                <!-- Social -->
+                <div>
+                    <h4 class="font-bold mb-4">Follow Us</h4>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 glass rounded-lg flex items-center justify-center hover:bg-white/10 transition-smooth">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M8.29 20v-7.21H5.5V9.25h2.79V7.23c0-2.77 1.69-4.28 4.16-4.28 1.18 0 2.2.09 2.49.13v2.89h-1.71c-1.34 0-1.6.64-1.6 1.57v2.05h3.2l-4.19 3.54v7.21h-3.64z"></path>
+                            </svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 glass rounded-lg flex items-center justify-center hover:bg-white/10 transition-smooth">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2s9 5 20 5a9.5 9.5 0 00-9-5.5c4.75 2.25 7-7 7-7"></path>
+                            </svg>
+                        </a>
+                        <a href="#" class="w-10 h-10 glass rounded-lg flex items-center justify-center hover:bg-white/10 transition-smooth">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom -->
+            <div class="border-t border-slate-700/50 pt-8 flex flex-col md:flex-row justify-between items-center text-slate-400 text-sm">
+                <p>&copy; 2024 FlowAI. All rights reserved.</p>
+                <div class="flex gap-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-white transition-smooth">Privacy Policy</a>
+                    <a href="#" class="hover:text-white transition-smooth">Terms of Service</a>
+                    <a href="#" class="hover:text-white transition-smooth">Cookie Settings</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <!-- Login Modal -->
+    <div id="loginModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div class="modal-overlay fixed inset-0 bg-black/50 backdrop-blur-sm"></div>
+        <div class="modal-content relative bg-gradient-secondary rounded-2xl p-8 max-w-md w-full border border-slate-700">
+            <button onclick="closeLoginModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white transition-smooth">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+            <h2 class="text-2xl font-bold mb-2">Welcome Back</h2>
+            <p class="text-slate-400 mb-6">Sign in to your FlowAI account</p>
+            <form onsubmit="handleLogin(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold mb-2">Email</label>
+                    <input type="email" placeholder="you@example.com" class="form-input w-full px-4 py-3 rounded-lg text-white" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-2">Password</label>
+                    <input type="password" placeholder="••••••••" class="form-input w-full px-4 py-3 rounded-lg text-white" required>
+                </div>
+                <div class="flex items-center justify-between">
+                    <label class="flex items-center gap-2 text-sm">
+                        <input type="checkbox" class="w-4 h-4 rounded">
+                        Remember me
+                    </label>
+                    <a href="#" class="text-sm text-blue-400 hover:text-blue-300">Forgot password?</a>
+                </div>
+                <button type="submit" class="btn-primary w-full py-3 rounded-lg font-semibold text-white">Sign In</button>
+            </form>
+            <p class="text-center text-slate-400 mt-6">
+                Don't have an account? <a href="#" onclick="closeLoginModal(); openSignupModal()" class="text-blue-400 hover:text-blue-300 font-semibold">Sign up</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div id="signupModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div class="modal-overlay fixed inset-0 bg-black/50 backdrop-blur-sm"></div>
+        <div class="modal-content relative bg-gradient-secondary rounded-2xl p-8 max-w-md w-full border border-slate-700">
+            <button onclick="closeSignupModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white transition-smooth">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+            <h2 class="text-2xl font-bold mb-2">Start Your Free Trial</h2>
+            <p class="text-slate-400 mb-6">14 days free • No credit card required</p>
+            <form onsubmit="handleSignup(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold mb-2">Full Name</label>
+                    <input type="text" placeholder="John Doe" class="form-input w-full px-4 py-3 rounded-lg text-white" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-2">Email</label>
+                    <input type="email" placeholder="you@example.com" class="form-input w-full px-4 py-3 rounded-lg text-white" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-2">Password</label>
+                    <input type="password" placeholder="••••••••" class="form-input w-full px-4 py-3 rounded-lg text-white" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-2">Plan</label>
+                    <select id="planSelect" class="form-input w-full px-4 py-3 rounded-lg text-white">
+                        <option value="Basic">Basic - $29/month</option>
+                        <option value="Pro" selected>Pro - $79/month</option>
+                        <option value="Enterprise">Enterprise - Custom Pricing</option>
+                    </select>
+                </div>
+                <label class="flex items-center gap-2 text-sm">
+                    <input type="checkbox" class="w-4 h-4 rounded" required>
+                    I agree to the Terms of Service
+                </label>
+                <button type="submit" class="btn-primary w-full py-3 rounded-lg font-semibold text-white">Start Free Trial</button>
+            </form>
+            <p class="text-center text-slate-400 mt-6">
+                Already have an account? <a href="#" onclick="closeSignupModal(); openLoginModal()" class="text-blue-400 hover:text-blue-300 font-semibold">Sign in</a>
+            </p>
+        </div>
+    </div>
+
+    <!-- Demo Modal -->
+    <div id="demoModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div class="modal-overlay fixed inset-0 bg-black/50 backdrop-blur-sm"></div>
+        <div class="modal-content relative bg-gradient-secondary rounded-2xl p-8 max-w-2xl w-full border border-slate-700">
+            <button onclick="closeDemoModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white transition-smooth">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+            <h2 class="text-2xl font-bold mb-4">Product Demo</h2>
+            <div class="relative w-full bg-black rounded-lg overflow-hidden aspect-video flex items-center justify-center">
+                <div class="text-center">
+                    <svg class="w-20 h-20 mx-auto mb-4 text-blue-400" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z"></path>
+                    </svg>
+                    <p class="text-slate-400">Demo video would play here</p>
+                    <p class="text-slate-500 text-sm mt-2">Click play to watch a 5-minute overview</p>
+                </div>
+            </div>
+            <div class="mt-6 flex gap-4">
+                <button onclick="closeDemoModal(); openSignupModal()" class="flex-1 btn-primary py-3 rounded-lg font-semibold text-white">
+                    Start Free Trial
+                </button>
+                <button onclick="closeDemoModal()" class="flex-1 px-6 py-3 rounded-lg font-semibold border-2 border-slate-500 hover:border-blue-400 transition-smooth">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Contact Modal -->
+    <div id="contactModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4">
+        <div class="modal-overlay fixed inset-0 bg-black/50 backdrop-blur-sm"></div>
+        <div class="modal-content relative bg-gradient-secondary rounded-2xl p-8 max-w-md w-full border border-slate-700">
+            <button onclick="closeContactModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white transition-smooth">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                </svg>
+            </button>
+            <h2 class="text-2xl font-bold mb-2">Schedule a Demo</h2>
+            <p class="text-slate-400 mb-6">Let's talk about how FlowAI can transform your team</p>
+            <form onsubmit="handleContact(event)" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-semibold mb-2">Full Name</label>
+                    <input type="text" placeholder="John Doe" class="form-input w-full px-4 py-3 rounded-lg text-white" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-2">Company Email</label>
+                    <input type="email" placeholder="john@company.com" class="form-input w-full px-4 py-3 rounded-lg text-white" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-2">Company Name</label>
+                    <input type="text" placeholder="Your Company" class="form-input w-full px-4 py-3 rounded-lg text-white" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-2">Team Size</label>
+                    <select class="form-input w-full px-4 py-3 rounded-lg text-white">
+                        <option>1-10 employees</option>
+                        <option>11-50 employees</option>
+                        <option>51-200 employees</option>
+                        <option>200+ employees</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn-primary w-full py-3 rounded-lg font-semibold text-white">Schedule Demo</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Modal functions
+        function openLoginModal() {
+            document.getElementById('loginModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function openSignupModal(plan = 'Pro') {
+            document.getElementById('signupModal').classList.remove('hidden');
+            if (plan && document.getElementById('planSelect')) {
+                document.getElementById('planSelect').value = plan;
+            }
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeSignupModal() {
+            document.getElementById('signupModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function openDemoModal() {
+            document.getElementById('demoModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeDemoModal() {
+            document.getElementById('demoModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function openContactModal() {
+            document.getElementById('contactModal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeContactModal() {
+            document.getElementById('contactModal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        // Form handlers
+        function handleLogin(event) {
+            event.preventDefault();
+            const formData = new FormData(event.target);
+            const email = event.target.querySelector('input[type="email"]').value;
+            alert(`Welcome back! 👋\n\nLogging in with: ${email}\n\nIn a real app, this would authenticate with your server.`);
+            closeLoginModal();
+            event.target.reset();
+        }
+
+        function handleSignup(event) {
+            event.preventDefault();
+            const name = event.target.querySelector('input[type="text"]').value;
+            const email = event.target.querySelectorAll('input[type="email"]')[0].value;
+            const plan = document.getElementById('planSelect').value;
+            alert(`🎉 Welcome to FlowAI!\n\nName: ${name}\nEmail: ${email}\nPlan: ${plan}\n\nYour 14-day free trial is ready!`);
+            closeSignupModal();
+            event.target.reset();
+        }
+
+        function handleContact(event) {
+            event.preventDefault();
+            const name = event.target.querySelector('input[type="text"]').value;
+            const email = event.target.querySelector('input[type="email"]').value;
+            alert(`Thanks for reaching out! 🚀\n\nName: ${name}\nEmail: ${email}\n\nOur sales team will contact you soon to schedule a demo.`);
+            closeContactModal();
+            event.target.reset();
+        }
+
+        // Close modals when clicking outside
+        document.addEventListener('DOMContentLoaded', function() {
+            const modals = ['loginModal', 'signupModal', 'demoModal', 'contactModal'];
+            
+            modals.forEach(modalId => {
+                const modal = document.getElementById(modalId);
+                if (modal) {
+                    modal.addEventListener('click', function(e) {
+                        if (e.target === modal) {
+                            if (modalId === 'loginModal') closeLoginModal();
+                            if (modalId === 'signupModal') closeSignupModal();
+                            if (modalId === 'demoModal') closeDemoModal();
+                            if (modalId === 'contactModal') closeContactModal();
+                        }
+                    });
+                }
+            });
+        });
+
+        // Smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && !this.onclick) {
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                }
+            });
+        });
+
+        // FAQ Toggle
+        function toggleFAQ(button) {
+            const content = button.nextElementSibling;
+            const svg = button.querySelector('svg');
+            
+            // Close other open FAQs
+            document.querySelectorAll('.faq-content').forEach(item => {
+                if (item !== content) {
+                    item.style.maxHeight = null;
+                    item.previousElementSibling.querySelector('svg').style.transform = 'rotate(0deg)';
+                }
+            });
+
+            // Toggle current FAQ
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+                svg.style.transform = 'rotate(0deg)';
+            } else {
+                content.style.maxHeight = content.scrollHeight + 'px';
+                svg.style.transform = 'rotate(45deg)';
+            }
+        }
+
+        // Add scroll event listener for nav background
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('border-b', 'border-slate-700/50');
+            } else {
+                nav.classList.remove('border-b', 'border-slate-700/50');
+            }
+        });
+
+        // Button hover animation
+        document.querySelectorAll('.btn-primary').forEach(btn => {
+            btn.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-3px)';
+            });
+            btn.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>
